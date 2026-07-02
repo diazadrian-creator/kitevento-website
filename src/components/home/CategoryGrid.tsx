@@ -14,7 +14,7 @@ import {
   Wind,
 } from "lucide-react";
 import { categories, type CategoryIcon } from "@/data/categories";
-import { unsplash } from "@/data/images";
+import { resolveImage } from "@/data/images";
 import { FallbackImage } from "@/components/ui/FallbackImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -62,8 +62,9 @@ function CategoryCard({
         className="relative flex size-full flex-col justify-end overflow-hidden rounded-2xl border border-navy/10 bg-navy shadow-[0_20px_50px_-25px_rgba(6,27,51,0.5)] transition-colors duration-500 group-hover:border-cyan/40"
       >
         <FallbackImage
-          src={unsplash(category.image, 700)}
+          src={resolveImage(category.image, 700)}
           alt={category.name}
+          position={category.imagePosition}
           reveal
           hoverZoom
           className="absolute inset-0 size-full"

@@ -15,6 +15,8 @@ interface FallbackImageProps {
   reveal?: boolean;
   /** Motion-driven hover zoom — use instead of CSS group-hover:scale to avoid transform conflicts. */
   hoverZoom?: boolean;
+  /** Tailwind object-position utility (e.g. "object-right", "object-top") to favor part of the image. */
+  position?: string;
 }
 
 export function FallbackImage({
@@ -25,6 +27,7 @@ export function FallbackImage({
   fit = "cover",
   reveal = false,
   hoverZoom = false,
+  position,
 }: FallbackImageProps) {
   const [failed, setFailed] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
@@ -56,7 +59,7 @@ export function FallbackImage({
       src={src}
       alt={alt}
       loading={loading}
-      className={cn(fit === "cover" ? "object-cover" : "object-contain", className)}
+      className={cn(fit === "cover" ? "object-cover" : "object-contain", position, className)}
       onError={() => setFailed(true)}
       initial={reveal && !reducedMotion ? { opacity: 0.001, scale: 1.12 } : undefined}
       whileInView={reveal && !reducedMotion ? { opacity: 1, scale: 1 } : undefined}

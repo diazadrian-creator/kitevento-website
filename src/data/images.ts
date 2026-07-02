@@ -11,6 +11,12 @@ export function productImage(folder: string, file: string): string {
   return `/images/produtos/${folder}/${file}`;
 }
 
+/** Accepts either an Unsplash photo id or an already-resolved local path (starting with "/"). */
+export function resolveImage(idOrPath: string, width = 1600, quality = 80): string {
+  if (idOrPath.startsWith("/")) return idOrPath;
+  return unsplash(idOrPath, width, quality);
+}
+
 export const IMG = {
   heroParasail: "1643004867757-cfd1eafd007b",
   heroKiteHandle: "1643004868439-64c7c8696187",

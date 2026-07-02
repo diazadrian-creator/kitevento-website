@@ -1,4 +1,4 @@
-import { IMG } from "./images";
+import { IMG, productImage } from "./images";
 
 export type CategoryIcon =
   | "wind"
@@ -20,6 +20,8 @@ export interface Category {
   shortLabel: string;
   icon: CategoryIcon;
   image: string;
+  /** Optional Tailwind object-position utility to favor part of the image (e.g. "object-right"). */
+  imagePosition?: string;
   description: string;
   featuredOnHome: boolean;
 }
@@ -39,7 +41,8 @@ export const categories: Category[] = [
     name: "Pranchas",
     shortLabel: "Pranchas",
     icon: "waves",
-    image: IMG.catBoards,
+    image: productImage("duotone-select-concept-blue-2026", "duotone-select-concept-blue-2026-138cm.jpg"),
+    imagePosition: "object-right",
     description: "Twin-tips, surfboards e directionals para cada estilo.",
     featuredOnHome: true,
   },
@@ -48,7 +51,8 @@ export const categories: Category[] = [
     name: "Coletes",
     shortLabel: "Coletes",
     icon: "shield",
-    image: IMG.catVests,
+    image: productImage("ion-collision-select", "ion-collision-select-vest.jpg"),
+    imagePosition: "object-right",
     description: "Impact vests com proteção de costelas e coluna.",
     featuredOnHome: true,
   },
@@ -66,7 +70,7 @@ export const categories: Category[] = [
     name: "Barras",
     shortLabel: "Barras",
     icon: "sliders",
-    image: IMG.catBars,
+    image: productImage("barra-de-controle", "barra-controle-duotone.jpg"),
     description: "Controle preciso, segurança e depower rápido.",
     featuredOnHome: true,
   },
@@ -84,7 +88,7 @@ export const categories: Category[] = [
     name: "Acessórios",
     shortLabel: "Acessórios",
     icon: "package",
-    image: IMG.catAccessories,
+    image: productImage("bomba-de-ar", "bomba-de-ar-duotone.jpg"),
     description: "Bombas, leashes, capas e tudo que falta no bag.",
     featuredOnHome: true,
   },
