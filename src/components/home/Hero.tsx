@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion, useScroll, useTransform, type Variants } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { hero } from "@/data/homeSections";
@@ -9,7 +10,13 @@ import { Button } from "@/components/ui/Button";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { useCursorHover } from "@/context/CursorContext";
+
+const HERO_MOBILE_VIDEO = "/videos/kitevento/hero-mobile.mp4";
+// Dedicated fallback asset not yet supplied — reuse the working hero photo so
+// there is never a broken poster/fallback state.
+const HERO_FALLBACK_IMAGE = unsplash(hero.backgroundImage, 1200);
 
 const container: Variants = {
   hidden: {},
@@ -29,7 +36,7 @@ const words = hero.title.split(" ");
 
 function TitleReveal() {
   return (
-    <h1 className="max-w-4xl font-display text-[2.1rem] font-black uppercase leading-[1.05] text-white sm:text-6xl lg:text-7xl lg:leading-[0.98]">
+    <h1 className="max-w-4xl font-display text-[1.7rem] font-black uppercase leading-[1.08] text-white sm:text-6xl lg:text-7xl lg:leading-[0.98]">
       {words.map((word, i) => (
         <span key={word + i} className="mr-[0.28em] inline-block overflow-hidden align-top">
           <motion.span
@@ -52,8 +59,12 @@ function TitleReveal() {
 
 export function Hero() {
   const reducedMotion = usePrefersReducedMotion();
+  const isMobile = useIsMobile();
+  const [videoFailed, setVideoFailed] = useState(false);
   const { scrollY } = useScroll();
   const shopCursor = useCursorHover("SHOP");
+
+  const showVideo = isMobile && !reducedMotion && !videoFailed;
 
   const bgScale = useTransform(scrollY, [0, 700], reducedMotion ? [1, 1] : [1, 1.14]);
   const bgY = useTransform(scrollY, [0, 700], reducedMotion ? [0, 0] : [0, 70]);
@@ -69,13 +80,32 @@ export function Hero() {
         className="absolute inset-0"
         style={{ scale: bgScale, y: bgY }}
       >
-        <FallbackImage
-          src={unsplash(hero.backgroundImage, 2200)}
-          alt="Kitesurfista em ação no oceano"
-          loading="eager"
-          reveal
-          className="size-full"
-        />
+        {showVideo ? (
+          <motion.video
+            key="hero-mobile-video"
+            className="size-full object-cover object-center"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={HERO_FALLBACK_IMAGE}
+            onError={() => setVideoFailed(true)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+          >
+            <source src={HERO_MOBILE_VIDEO} type="video/mp4" />
+          </motion.video>
+        ) : (
+          <FallbackImage
+            src={unsplash(hero.backgroundImage, 2200)}
+            alt="Kitesurfista em ação no oceano"
+            loading="eager"
+            reveal
+            className="size-full"
+          />
+        )}
       </motion.div>
 
       <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-navy/75 to-ink" />

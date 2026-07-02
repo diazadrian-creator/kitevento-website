@@ -2,9 +2,9 @@ import { IMG } from "./images";
 
 export const hero = {
   eyebrow: "KITEVENTO",
-  title: "Equipamentos de kite para quem vive o vento.",
+  title: "Sua conexão com o kitesurf de alta performance",
   subtitle:
-    "Kites, pranchas, coletes, trapézios, barras e acessórios selecionados para performance, segurança e evolução na água.",
+    "Em Fortaleza e para todo o Brasil, a KITEVENTO conecta você aos melhores equipamentos, aulas e experiências para evoluir no vento com segurança, estilo e performance.",
   tagline: "Kite | Wave | Wing | Foil | Aulas | Trips",
   ctaPrimary: "Ver equipamentos",
   ctaSecondary: "Falar com especialista",
