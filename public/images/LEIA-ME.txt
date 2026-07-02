@@ -1,0 +1,44 @@
+PASTA DE IMAGENS DO SITE KITEVENTO
+==================================
+
+Coloque as fotos reais dentro das pastas abaixo. Pode usar qualquer nome de
+arquivo (ex: foto1.jpg, IMG_0234.jpg) — não precisa renomear nada, é só
+arrastar e soltar. Depois me avise quais pastas você preencheu que eu conecto
+as imagens no site.
+
+Formatos aceitos: .jpg, .jpeg, .png, .webp
+Sugestão de tamanho: pelo menos 1200px de largura para ficar nítido.
+
+hero/
+  Fotos grandes de ação (kite no ar, pessoa na água, mar) para o topo do site.
+
+categorias/
+  kites/           coletes/         barras/          aulas-trips/
+  pranchas/        trapezios/       roupas/          wing/
+  acessorios/      foil/
+  -> 1 foto de destaque para cada categoria (aparece nos cards da home).
+
+produtos/
+  core-xr8-2025/
+  cabrinha-apex-switchblade-2025/
+  duotone-neo-classic-2025/
+  duotone-jaime-sls/
+  duotone-select-concept-blue-2026/
+  ion-collision-select/
+  ion-nova/
+  barra-de-controle/
+  bomba-de-ar/
+  moletom-duotone/
+  -> pode colocar mais de uma foto por produto (galeria). A primeira foto
+     (em ordem alfabética/numérica) vira a foto principal do card.
+
+aulas-trips/
+  Fotos para os cards de "Aulas de Kite", "Trips", "Wing", "Foil",
+  "Consultoria de equipamento".
+
+marcas/
+  Se tiver os logos oficiais das marcas (Duotone, Core, Cabrinha, Ion, etc.),
+  pode colocar aqui. Hoje o site mostra o nome da marca em texto.
+
+institucional/
+  Fotos para a página Sobre e outros usos gerais do site.
