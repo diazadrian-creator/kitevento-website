@@ -24,7 +24,9 @@ export function ProductCard({ product }: { product: Product }) {
           <FallbackImage
             src={product.images[0]}
             alt={product.name}
-            className="size-full transition-transform duration-700 ease-out group-hover:scale-110"
+            reveal
+            hoverZoom
+            className="size-full"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
           <div className="absolute left-3 top-3">

@@ -118,6 +118,15 @@
     color: transparent;
   }
 
+  /* Hide scrollbar on touch carousels while keeping native scroll/snap */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Grain texture overlay */
   .bg-grain::before {
     content: "";

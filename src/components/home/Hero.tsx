@@ -73,6 +73,7 @@ export function Hero() {
           src={unsplash(hero.backgroundImage, 2200)}
           alt="Kitesurfista em ação no oceano"
           loading="eager"
+          reveal
           className="size-full"
         />
       </motion.div>
@@ -90,13 +91,13 @@ export function Hero() {
           {hero.ghostWords[0]}
         </GhostWord>
         <GhostWord
-          className="absolute bottom-[6%] left-[8%] hidden text-[6vw] sm:block"
+          className="absolute bottom-[6%] left-[8%] text-[9vw] sm:text-[6vw]"
           tone="white"
         >
           {hero.ghostWords[2]}
         </GhostWord>
         <GhostWord
-          className="absolute bottom-[2%] right-[6%] hidden text-[3.5vw] opacity-50 md:block"
+          className="absolute bottom-[2%] right-[6%] text-[6vw] opacity-50 sm:text-[3.5vw]"
           tone="cyan"
         >
           {hero.ghostWords[3]}
@@ -190,6 +191,18 @@ export function Hero() {
                 {hero.ctaSecondary}
               </WhatsAppButton>
             </MagneticButton>
+          </motion.div>
+
+          <motion.div
+            variants={item}
+            className="mt-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35 sm:hidden"
+          >
+            <motion.span
+              className="size-1.5 rounded-full bg-cyan"
+              animate={reducedMotion ? {} : { x: [0, 8, 0], opacity: [0.6, 1, 0.6] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            Toque para explorar
           </motion.div>
         </motion.div>
       </motion.div>

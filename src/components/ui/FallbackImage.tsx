@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { cn } from "@/utils/cn";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Logo } from "./Logo";
 
 interface FallbackImageProps {
@@ -9,6 +11,10 @@ interface FallbackImageProps {
   loading?: "lazy" | "eager";
   /** cover crops to fill (cards); contain shows the full image (galleries/detail). */
   fit?: "cover" | "contain";
+  /** Settles in (scale + opacity) the first time the image scrolls into view. */
+  reveal?: boolean;
+  /** Motion-driven hover zoom — use instead of CSS group-hover:scale to avoid transform conflicts. */
+  hoverZoom?: boolean;
 }
 
 export function FallbackImage({
@@ -17,8 +23,11 @@ export function FallbackImage({
   className,
   loading = "lazy",
   fit = "cover",
+  reveal = false,
+  hoverZoom = false,
 }: FallbackImageProps) {
   const [failed, setFailed] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     setFailed(false);
@@ -40,13 +49,20 @@ export function FallbackImage({
     );
   }
 
+  const animated = (reveal || hoverZoom) && !reducedMotion;
+
   return (
-    <img
+    <motion.img
       src={src}
       alt={alt}
       loading={loading}
       className={cn(fit === "cover" ? "object-cover" : "object-contain", className)}
       onError={() => setFailed(true)}
+      initial={reveal && !reducedMotion ? { opacity: 0.001, scale: 1.12 } : undefined}
+      whileInView={reveal && !reducedMotion ? { opacity: 1, scale: 1 } : undefined}
+      viewport={reveal ? { once: true, margin: "-60px" } : undefined}
+      whileHover={hoverZoom && !reducedMotion ? { scale: 1.08 } : undefined}
+      transition={animated ? { duration: 0.9, ease: [0.16, 1, 0.3, 1] } : undefined}
     />
   );
 }

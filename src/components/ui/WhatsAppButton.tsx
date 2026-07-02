@@ -37,6 +37,7 @@ export function WhatsAppButton({
       size={size}
       className={className}
       icon={<MessageCircle className="size-4" strokeWidth={2.5} />}
+      pulse
       {...cursorProps}
     >
       {children ?? "Falar no WhatsApp"}

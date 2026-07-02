@@ -4,7 +4,7 @@ export const SITE = {
   taglineShort: "Kite | Wave | Wing | Foil | Aulas | Trips",
   instagramUrl: "https://www.instagram.com/kitevento/",
   instagramHandle: "@kitevento",
-  whatsappNumber: "5585999999999",
+  whatsappNumber: "558587540799",
   email: "contato@kitevento.com.br",
   address: "Cumbuco, Ceará — Brasil",
 } as const;

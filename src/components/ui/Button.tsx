@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/utils/cn";
 
 type Variant = "solid" | "outline" | "ghost";
@@ -33,6 +35,8 @@ interface ButtonProps {
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
   type?: "button" | "submit";
+  /** Slow, discreet breathing glow — reserved for the primary WhatsApp CTA. */
+  pulse?: boolean;
 }
 
 export function Button({
@@ -48,7 +52,9 @@ export function Button({
   onMouseEnter,
   onMouseLeave,
   type = "button",
+  pulse = false,
 }: ButtonProps) {
+  const reducedMotion = usePrefersReducedMotion();
   const classes = cn(base, variants[variant], sizes[size], className);
   const content = (
     <>
@@ -57,9 +63,27 @@ export function Button({
     </>
   );
 
+  const tapProps = reducedMotion
+    ? {}
+    : { whileTap: { scale: 0.94 }, whileHover: { scale: 1.02 } };
+
+  const pulseProps =
+    pulse && !reducedMotion
+      ? {
+          animate: {
+            boxShadow: [
+              "0 0 0px 0px rgba(0,212,255,0.35)",
+              "0 0 22px 5px rgba(0,212,255,0.28)",
+              "0 0 0px 0px rgba(0,212,255,0.35)",
+            ],
+          },
+          transition: { duration: 2.8, repeat: Infinity, ease: "easeInOut" as const },
+        }
+      : {};
+
   if (href) {
     return (
-      <a
+      <motion.a
         href={href}
         target={target}
         rel={rel}
@@ -67,21 +91,25 @@ export function Button({
         onClick={onClick}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
+        {...tapProps}
+        {...pulseProps}
       >
         {content}
-      </a>
+      </motion.a>
     );
   }
 
   return (
-    <button
+    <motion.button
       type={type}
       className={classes}
       onClick={onClick}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      {...tapProps}
+      {...pulseProps}
     >
       {content}
-    </button>
+    </motion.button>
   );
 }

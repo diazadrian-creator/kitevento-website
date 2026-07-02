@@ -40,6 +40,7 @@ export function TechnicalShowcase() {
                     src={img}
                     alt={`${product.name} — imagem ${i + 1}`}
                     fit="contain"
+                    reveal
                     className="size-full"
                   />
                 </TiltCard>
@@ -49,7 +50,9 @@ export function TechnicalShowcase() {
                     src={img}
                     alt={`${product.name} — imagem ${i + 1}`}
                     fit="contain"
-                    className="size-full transition-transform duration-700 hover:scale-105"
+                    reveal
+                    hoverZoom
+                    className="size-full"
                   />
                 </div>
               )

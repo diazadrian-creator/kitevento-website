@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "motion/react";
 import {
   ArrowUpRight,
   Feather,
@@ -20,6 +21,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { GhostWord } from "@/components/ui/GhostWord";
 import { TiltCard } from "@/components/ui/TiltCard";
+import { SwipeHint } from "@/components/ui/SwipeHint";
 import { useCursorHover } from "@/context/CursorContext";
 
 const icons: Record<CategoryIcon, typeof Wind> = {
@@ -62,15 +64,24 @@ function CategoryCard({
         <FallbackImage
           src={unsplash(category.image, 700)}
           alt={category.name}
-          className="absolute inset-0 size-full opacity-70 transition-transform duration-700 group-hover:scale-110 group-hover:opacity-90"
+          reveal
+          hoverZoom
+          className="absolute inset-0 size-full"
         />
+        <div className="absolute inset-0 bg-navy-deep/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/40 to-transparent" />
 
         <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan/70">
             {String(index + 1).padStart(2, "0")}
           </span>
-          <Icon className="size-5 text-cyan/80" strokeWidth={1.75} />
+          <motion.span
+            whileHover={{ rotate: -10, scale: 1.15 }}
+            whileTap={{ rotate: -10, scale: 1.15 }}
+            transition={{ type: "spring", stiffness: 300, damping: 15 }}
+          >
+            <Icon className="size-5 text-cyan/80" strokeWidth={1.75} />
+          </motion.span>
         </div>
 
         <div className="relative z-10 p-5">
@@ -112,7 +123,9 @@ export function CategoryGrid() {
           tone="light"
         />
 
-        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <SwipeHint label="Toque para explorar" tone="light" className="mt-6" />
+
+        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:mt-14 lg:grid-cols-4">
           {featured.map((category, i) => (
             <Reveal key={category.slug} delay={i * 0.05}>
               <CategoryCard category={category} index={i} icon={icons[category.icon]} />

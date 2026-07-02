@@ -44,6 +44,7 @@ export function FeaturedProduct() {
                   src={product.images[0]}
                   alt={product.name}
                   fit="contain"
+                  reveal
                   className="size-full"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/40 via-transparent to-transparent" />

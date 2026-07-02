@@ -9,6 +9,7 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { GhostWord } from "@/components/ui/GhostWord";
 import { TechnicalGrid } from "@/components/ui/TechnicalGrid";
+import { SwipeHint } from "@/components/ui/SwipeHint";
 import { useCursorHover } from "@/context/CursorContext";
 
 function TripCard({
@@ -29,8 +30,11 @@ function TripCard({
         <FallbackImage
           src={unsplash(card.image, 700)}
           alt={card.title}
-          className="absolute inset-0 size-full opacity-60 transition-transform duration-700 group-hover:scale-110"
+          reveal
+          hoverZoom
+          className="absolute inset-0 size-full"
         />
+        <div className="absolute inset-0 bg-navy-deep/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/50 to-transparent" />
         <div className="relative z-10 p-5">
           <h3 className="font-display text-lg font-bold uppercase text-white">{card.title}</h3>
@@ -65,7 +69,9 @@ export function LessonsTrips() {
           </MagneticButton>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <SwipeHint label="Explore as experiências" className="mt-6" />
+
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5">
           {lessonsTrips.cards.map((card, i) => (
             <Reveal key={card.title} delay={i * 0.06} className={i === 0 ? "sm:col-span-2 lg:col-span-2" : ""}>
               <TripCard card={card} className="h-full" />

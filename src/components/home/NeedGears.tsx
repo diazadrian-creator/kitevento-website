@@ -56,9 +56,14 @@ export function NeedGears() {
           ))}
         </Reveal>
 
-        <SwipeHint label="Toque para explorar" className="mt-5" />
+        <SwipeHint label="Deslize os equipamentos" className="mt-5 sm:hidden" />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          className={cn(
+            "no-scrollbar mt-10 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto pb-2",
+            "sm:grid sm:touch-auto sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
+          )}
+        >
           <AnimatePresence mode="popLayout">
             {filtered.length > 0 ? (
               filtered.map((product, i) => (
@@ -69,6 +74,7 @@ export function NeedGears() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.5, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] as const }}
+                  className="w-[76%] shrink-0 snap-start sm:w-auto sm:shrink"
                 >
                   <ProductCard product={product} />
                 </motion.div>
